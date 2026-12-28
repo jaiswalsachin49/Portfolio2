@@ -91,7 +91,18 @@ export default async function CaseStudy({ params }) {
           </div>
         </header>
 
-        {p.image && (
+        {p.video ? (
+          <video
+            controls
+            playsInline
+            preload="none"
+            poster={p.image}
+            aria-label={p.video.label}
+            className="aspect-[16/9] w-full animate-fade-up rounded-xl border border-border bg-muted [animation-delay:120ms]"
+          >
+            <source src={p.video.src} type="video/mp4" />
+          </video>
+        ) : p.image && (
           <div className="relative aspect-[16/9] animate-fade-up overflow-hidden rounded-xl border border-border bg-muted [animation-delay:120ms]">
             <ProjectCover project={p} priority sizes="(min-width: 768px) 720px, 100vw" />
           </div>
