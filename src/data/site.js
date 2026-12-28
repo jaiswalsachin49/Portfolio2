@@ -80,13 +80,18 @@ export const projects = [
   {
     slug: "asyncnodes",
     title: "AsyncNodes",
-    tagline: "Visual AI workflow automation platform",
+    tagline: "AI workflows that know when to ask you",
     category: "AI / Full Stack",
     date: "Nov 2026",
     featured: true,
     description:
-      "Build AI workflows on a canvas and run them as durable background jobs: Claude, Groq and Gemini nodes with guardrails, human approvals, schedules, webhooks and Slack, Telegram and Gmail integrations.",
+      "Draw a workflow on a canvas, combine AI with your own tools and code, and let it run in the background. It retries failures and waits for a person where you want one.",
     image: "/projects/asyncnodes.jpg",
+    video: {
+      src: "/projects/asyncnodes.mp4",
+      label:
+        "AsyncNodes in 24 seconds, with music and no speech: a support email starts a workflow, a failed step is retried, AI drafts a reply, and a person approves it before it is sent.",
+    },
     stack: ["Next.js", "TypeScript", "Express", "Temporal", "PostgreSQL", "Redis", "Socket.io"],
     links: { live: "https://async-nodes-web.vercel.app" },
     metric: "1,000 concurrent runs in load testing",
@@ -95,15 +100,17 @@ export const projects = [
         "Automation tools treat AI steps as black boxes: no limits on what the model may do or spend, no way for a person to sign off before something is sent, and runs that silently disappear when a server restarts. Teams need to see, trust and control every step.",
       built: [
         "Drag-and-drop workflow builder (React Flow) with validation, undo/redo, keyboard shortcuts and each node's output shown after a run.",
-        "Durable execution on Temporal: retries, delays, parallel branches, loops and human-approval steps that can wait for days.",
+        "Durable execution on Temporal: delays, parallel branches, loops, and retries that resend a message only when the first one certainly didn't go through.",
+        "Human approvals that can wait up to 30 days: reviewers hear about them on Slack and by email, and see what earlier steps produced before deciding.",
         "AI nodes for Claude (Anthropic SDK), Groq and Gemini with guardrails, per-run cost limits, response caching and provider fallback.",
         "Triggers from schedules, webhooks, Slack commands, Telegram messages and new Gmail emails.",
         "Team workspaces with roles, invites, API keys, an audit log and public read-only share links.",
         "Live run view over Socket.io and Redis, plus run history with retry, export and side-by-side comparison.",
+        "A landing page with a playable demo run, where the visitor decides whether the AI's reply goes out.",
       ],
       flow: ["React Flow canvas", "Express API", "Temporal workflow", "Worker: LLMs · code · integrations"],
       highlights: [
-        { title: "Built for scale", body: "1,000 runs in flight at once in a load test, and run history under 50 ms with a million rows." },
+        { title: "Built for scale", body: "1,000 runs in flight at once in a local load test with none lost. Listing runs went from 321 ms to 45 ms with a million stored." },
         { title: "Secure by default", body: "User code runs in a QuickJS sandbox, HTTP nodes can't reach internal networks, and integration tokens are encrypted with AES-256." },
         { title: "Deployed for free", body: "Web app on Vercel; API, worker and Temporal in one 512 MB container on Render; data on Supabase." },
       ],
